@@ -19,13 +19,35 @@ class Store:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS modules (name TEXT PRIMARY KEY, records TEXT NOT NULL)"
             )
-            db.executemany(
-                "INSERT OR IGNORE INTO modules VALUES (?,?)",
-                [
-                    (name, json.dumps(rows, ensure_ascii=False))
-                    for name, rows in SEED_ROWS.items()
-                ],
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
             )
+            # 种子结构升级时（字段/样例变化）自动重建，保证本地旧库不缺新字段。
+            stored_signature = db.execute(
+                "SELECT value FROM meta WHERE key='seed_signature'"
+            ).fetchone()
+            current_signature = json.dumps(SEED_ROWS, ensure_ascii=False, sort_keys=True)
+            if stored_signature is None or stored_signature[0] != current_signature:
+                db.execute("DELETE FROM modules")
+                db.executemany(
+                    "INSERT OR IGNORE INTO modules VALUES (?,?)",
+                    [
+                        (name, json.dumps(rows, ensure_ascii=False))
+                        for name, rows in SEED_ROWS.items()
+                    ],
+                )
+                db.execute(
+                    "INSERT OR REPLACE INTO meta VALUES ('seed_signature', ?)",
+                    (current_signature,),
+                )
+            else:
+                db.executemany(
+                    "INSERT OR IGNORE INTO modules VALUES (?,?)",
+                    [
+                        (name, json.dumps(rows, ensure_ascii=False))
+                        for name, rows in SEED_ROWS.items()
+                    ],
+                )
 
     def connect(self):
         return sqlite3.connect(self.path, timeout=10)

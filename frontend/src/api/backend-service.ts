@@ -1,6 +1,13 @@
 import { request } from './client'
 import { moduleMeta } from '@/data/modules'
-import type { ActionResult, EntryRow, OverviewResult, PageResult } from '@/data/types'
+import type {
+  ActionResult,
+  CitationDetail,
+  EntryRow,
+  EvidenceList,
+  OverviewResult,
+  PageResult,
+} from '@/data/types'
 
 export { moduleMeta }
 
@@ -25,7 +32,7 @@ export async function listEntries(
 
 export async function createEntry(
   key: string,
-  values: Record<string, string>,
+  values: Record<string, unknown>,
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}`, {
     method: 'POST',
@@ -38,10 +45,11 @@ export async function runAction(
   key: string,
   id: number,
   action: string,
+  values: Record<string, unknown> = {},
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify({ action, values }),
   })
   return await response.json()
 }
@@ -66,5 +74,24 @@ export async function downloadEntries(
 export async function loadOverview(): Promise<OverviewResult> {
   const response = await request('/api/overview')
   if (!response.ok) throw new Error('运营概览读取失败')
+  return await response.json()
+}
+
+/** 成果证据清单：按来源个体、采集日期、采集地点追溯样本，按母样分组返回。 */
+export async function loadEvidence(
+  filters: Record<string, string>,
+): Promise<EvidenceList> {
+  const query = new URLSearchParams(
+    Object.fromEntries(Object.entries(filters).filter(([, value]) => value?.trim())),
+  )
+  const response = await request(`/api/research_output/evidence?${query}`)
+  if (!response.ok) throw new Error('成果证据清单读取失败')
+  return await response.json()
+}
+
+/** 发表后打开引用详情：逐项核对母样当前采集地点与争议状态。 */
+export async function loadCitation(id: number): Promise<CitationDetail> {
+  const response = await request(`/api/research_output/${id}/citation`)
+  if (!response.ok) throw new Error('引用详情读取失败')
   return await response.json()
 }

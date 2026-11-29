@@ -201,6 +201,110 @@ h2 {
   outline: 3px solid #ab6e29;
   outline-offset: 3px;
 }
+/* 成果证据清单 */
+.evidence-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.evidence-head h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+.evidence-filter {
+  margin: 10px 0;
+}
+.evidence-table .aliquot-pick {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.evidence-table .aliquot-pick input {
+  min-width: auto;
+}
+.evidence-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.disputed-row {
+  background: #fdf3f2;
+}
+.out-scope-row {
+  background: #f4f5f6;
+}
+.abnormal-row {
+  background: #fdf8f1;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.badge-ok {
+  background: #dcefe2;
+  color: #1d6b3c;
+}
+.badge-danger {
+  background: #f6dcd9;
+  color: #9b2218;
+}
+.badge-muted {
+  background: #e7eaee;
+  color: #5b6570;
+}
+.muted {
+  color: var(--muted);
+}
+.danger-text,
+.error-text {
+  color: #b42318;
+}
+.modal-wide {
+  width: min(900px, 100%);
+}
+.citation-meta {
+  display: grid;
+  grid-template-columns: 130px 1fr 130px 1fr;
+  gap: 6px 12px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.citation-meta dt {
+  color: var(--muted);
+}
+.citation-meta dd {
+  margin: 0;
+}
+.create-evidence {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-bottom: 12px;
+}
+.create-field-label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.create-evidence textarea {
+  width: 100%;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  padding: 8px;
+  font: inherit;
+  resize: vertical;
+}
 @media (max-width: 720px) {
   .app-shell {
     display: block;
